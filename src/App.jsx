@@ -8,7 +8,7 @@ import EntryOverlay from "./components/ui/EntryOverlay.jsx";
 import Hud from "./components/ui/Hud.jsx";
 import DetailPanel from "./components/ui/DetailPanel.jsx";
 
-const HALL = { width: 30, depth: 20, height: 6 };
+const HALL = { width: 30, depth: 20, height: 8 };
 
 export default function App() {
   const [state, dispatch] = useReducer(galleryReducer, { locked: false, examiningId: null });

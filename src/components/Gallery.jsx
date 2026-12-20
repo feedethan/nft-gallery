@@ -9,7 +9,7 @@ import PlayerController from "./PlayerController.jsx";
 import PlayerModel from "./PlayerModel.jsx";
 import ExamineSystem from "./ExamineSystem.jsx";
 
-const HALL = { width: 30, depth: 20, height: 6 };
+const HALL = { width: 30, depth: 20, height: 8 };
 
 /**
  * The 3D gallery: hall, 50 paintings, the third-person player (controller +
