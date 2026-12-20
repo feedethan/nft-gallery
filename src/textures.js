@@ -85,6 +85,25 @@ function framePattern() {
   });
 }
 
+// Minecraft-style face: skin background, dark pixel eyes and mouth
+function facePattern() {
+  return makePattern((data, size, put, h) => {
+    const SKIN = [198, 139, 93];
+    const DARK = [60, 42, 32];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        let color = SKIN;
+        // eyes (two 2x2 pixels) and mouth (3x1)
+        const eye = (x >= 4 && x <= 5 && y >= 5 && y <= 6) || (x >= 10 && x <= 11 && y >= 5 && y <= 6);
+        const mouth = x >= 6 && x <= 9 && y === 10;
+        if (eye || mouth) color = DARK;
+        else color = [SKIN[0] + h(x, y, 8) * 10 - 5, SKIN[1] + h(x, y, 9) * 10 - 5, SKIN[2] + h(x, y, 10) * 10 - 5];
+        put(data, x, y, size, color);
+      }
+    }
+  });
+}
+
 function makeTexture(pattern) {
   const canvas = document.createElement("canvas");
   canvas.width = pattern.size;
@@ -102,4 +121,4 @@ function makeTexture(pattern) {
   return texture;
 }
 
-export { wallPattern, floorPattern, ceilingPattern, framePattern, makeTexture };
+export { wallPattern, floorPattern, ceilingPattern, framePattern, facePattern, makeTexture };

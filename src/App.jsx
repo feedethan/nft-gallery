@@ -5,7 +5,6 @@ import { computeLayout, computeColliders } from "./layout.js";
 import Gallery from "./components/Gallery.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import EntryOverlay from "./components/ui/EntryOverlay.jsx";
-import Crosshair from "./components/ui/Crosshair.jsx";
 import Hud from "./components/ui/Hud.jsx";
 import DetailPanel from "./components/ui/DetailPanel.jsx";
 
@@ -61,12 +60,7 @@ export default function App() {
         </ErrorBoundary>
       </div>
 
-      {state.locked && (
-        <>
-          <Crosshair />
-          <Hud collection={COLLECTION} inRange={inRangeId} examining={state.examiningId} />
-        </>
-      )}
+      {state.locked && <Hud collection={COLLECTION} inRange={inRangeId} examining={state.examiningId} />}
 
       {!state.locked && (
         <EntryOverlay collection={COLLECTION} count={NFTS.length} onEnter={handleEnter} />

@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useMemo, useRef } from "react";
 import { Canvas, useLoader } from "@react-three/fiber";
 import { Loader } from "@react-three/drei";
 import { TextureLoader } from "three";
@@ -6,20 +6,20 @@ import { NFTS } from "../data/nfts.js";
 import VoxelHall from "./VoxelHall.jsx";
 import Painting from "./Painting.jsx";
 import PlayerController from "./PlayerController.jsx";
-import PlayerArms from "./PlayerArms.jsx";
+import PlayerModel from "./PlayerModel.jsx";
 import ExamineSystem from "./ExamineSystem.jsx";
 
 const HALL = { width: 30, depth: 20, height: 6 };
 
 /**
- * The 3D gallery: hall, 50 paintings, first-person controller, arms and the
- * examine system. Textures are preloaded as one batch so the Loader can show
- * real progress; Paintings then hit the loader cache. The detail modal is a
- * plain DOM overlay rendered by App.
+ * The 3D gallery: hall, 50 paintings, the third-person player (controller +
+ * character model) and the examine system. Textures are preloaded as one
+ * batch so the Loader can show real progress; Paintings then hit the loader
+ * cache. The detail modal is a plain DOM overlay rendered by App.
  */
 export default function Gallery({ layout, colliders, locked, inRangeId, onExamine, onInRange }) {
   const meshById = useRef(new Map());
-  const [arm, setArm] = useState({ moving: false, speed: 0 });
+  const player = useRef({ pos: [0, 0, 6], yaw: 0, pitch: 0.5, moving: false, speed: 0 });
 
   const registerMesh = useCallback((id, mesh) => {
     if (mesh) meshById.current.set(id, mesh);
@@ -39,7 +39,7 @@ export default function Gallery({ layout, colliders, locked, inRangeId, onExamin
     <Canvas
       shadows="percentage"
       dpr={[1, 2]}
-      camera={{ position: [0, 1.6, 6], fov: 70, near: 0.1, far: 100 }}
+      camera={{ position: [0, 2.5, 10.5], fov: 70, near: 0.1, far: 100 }}
       gl={{ powerPreference: "high-performance" }}
     >
       <color attach="background" args={["#1a1d24"]} />
@@ -57,9 +57,9 @@ export default function Gallery({ layout, colliders, locked, inRangeId, onExamin
         ))}
       </Suspense>
 
-      <PlayerController enabled={locked} colliders={colliders} onMove={setArm} />
-      <PlayerArms moving={arm.moving} speed={arm.speed} />
-      <ExamineSystem layout={layout} meshById={meshById} locked={locked} onExamine={onExamine} onInRange={onInRange} />
+      <PlayerController enabled={locked} colliders={colliders} player={player} />
+      <PlayerModel player={player} />
+      <ExamineSystem layout={layout} meshById={meshById} player={player} locked={locked} onExamine={onExamine} onInRange={onInRange} />
     </Canvas>
   );
 }

@@ -82,6 +82,46 @@ function strictlyInside(v, min, max) {
 }
 
 /**
+ * Slab-method ray vs AABB. `dir` is a normalized direction; returns the
+ * distance to the nearest hit (origin included), or null when the ray misses
+ * every collider. Used for third-person camera collision.
+ */
+export function raycastColliders(origin, dir, colliders) {
+  let nearest = null;
+  for (const b of colliders) {
+    let tmin = -Infinity;
+    let tmax = Infinity;
+    for (let i = 0; i < 3; i++) {
+      const o = origin[i];
+      const d = dir[i];
+      if (Math.abs(d) < 1e-8) {
+        if (o < b.min[i] || o > b.max[i]) {
+          tmin = Infinity;
+          tmax = -Infinity;
+          break;
+        }
+        continue;
+      }
+      let t1 = (b.min[i] - o) / d;
+      let t2 = (b.max[i] - o) / d;
+      if (t1 > t2) [t1, t2] = [t2, t1];
+      if (t1 > tmin) tmin = t1;
+      if (t2 < tmax) tmax = t2;
+      if (tmin > tmax) {
+        tmin = Infinity;
+        tmax = -Infinity;
+        break;
+      }
+    }
+    if (tmax >= 0 && tmin !== Infinity) {
+      const t = tmin >= 0 ? tmin : tmax;
+      if (nearest === null || t < nearest) nearest = t;
+    }
+  }
+  return nearest;
+}
+
+/**
  * Move a point along a 2D direction (x, z) with per-axis AABB pushback.
  * y never changes. Start-inside pushes out to the nearest face and blocks
  * the move; crossing/ending inside clamps to the facing face.

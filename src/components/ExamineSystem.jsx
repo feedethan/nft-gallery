@@ -6,21 +6,22 @@ import { frameExamineUpdate, keyExamineUpdate } from "../examineLogic.js";
 const EXAMINE_RANGE = 3.5;
 
 /**
- * Examine system: raycasts down the camera's forward axis every frame.
- * A painting within EXAMINE_RANGE is reported via onInRange (drives the
- * frame highlight + HUD hint); pressing E toggles the detail panel via
- * onExamine(nft | null, worldPosition). Looking away — or turning to a
- * different painting — auto-closes. Transitions live in examineLogic.js.
+ * Examine system: raycasts from the character's eye along the camera's
+ * forward direction every frame. A painting within EXAMINE_RANGE is reported
+ * via onInRange (drives the frame highlight + HUD hint); pressing E toggles
+ * the detail panel via onExamine(nft | null, worldPosition). Looking away —
+ * or turning to a different painting — auto-closes. Transitions live in
+ * examineLogic.js.
  *
- * Props: layout, meshById (Map<id, THREE.Mesh> owned by Gallery), locked,
- *        onExamine(nft|null, position), onInRange(id|null)
+ * Props: layout, meshById (Map<id, THREE.Mesh> owned by Gallery), player,
+ *        locked, onExamine(nft|null, position), onInRange(id|null)
  */
-export default function ExamineSystem({ layout, meshById, locked, onExamine, onInRange }) {
+export default function ExamineSystem({ layout, meshById, player, locked, onExamine, onInRange }) {
   const camera = useThree((s) => s.camera);
   const raycaster = useThree((s) => s.raycaster);
   const inRangeId = useRef(null);
   const examiningId = useRef(null);
-  const ray = useMemo(() => new THREE.Vector2(0, 0), []);
+  const rayDir = useMemo(() => new THREE.Vector3(0, 0, -1), []);
 
   const findPainting = useCallback(
     (id) => {
@@ -40,7 +41,14 @@ export default function ExamineSystem({ layout, meshById, locked, onExamine, onI
   }, [locked]);
 
   useFrame(() => {
-    raycaster.setFromCamera(ray, camera);
+    const p = player.current;
+    // camera forward, projected onto the horizontal plane: the examine ray
+    // follows what is in front of the character, not the downward camera tilt
+    rayDir.set(0, 0, -1).applyQuaternion(camera.quaternion);
+    rayDir.y = 0;
+    if (rayDir.lengthSq() < 1e-6) return;
+    rayDir.normalize();
+    raycaster.set(new THREE.Vector3(p.pos[0], 1.5, p.pos[2]), rayDir);
     const hits = raycaster.intersectObjects([...meshById.current.values()], false);
     const hit = hits.length > 0 && hits[0].distance < EXAMINE_RANGE ? hits[0].object : null;
     const hitId = hit
