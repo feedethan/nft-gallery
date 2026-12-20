@@ -3,7 +3,7 @@ export const COLLECTION = {
   name: "Hooja",
   description: "Hooja is an internet-native character IP built on Robinhood Chain, with a 3,333-piece hand-drawn NFT collection and the $HOOJA token ecosystem connected through shared onchain liquidity.",
   totalSupply: 3333,
-  source: "https://opensea.io/zh-TW/collection/hooja",
+  sourceUrl: "https://opensea.io/zh-TW/collection/hooja",
 };
 
 export const NFTS = [

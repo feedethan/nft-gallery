@@ -17,7 +17,7 @@ export default function DetailPanel({ nft, collection, position, onClose, portal
         <div className="meta">Token ID · {nft.id} · {collection.name}</div>
         <div className="desc">{collection.description}</div>
         <div className="source">
-          資料來源：<a href={collection.source} target="_blank" rel="noreferrer">{collection.source}</a>
+          資料來源：<a href={collection.sourceUrl} target="_blank" rel="noreferrer">{collection.sourceUrl}</a>
         </div>
       </div>
     </Html>
