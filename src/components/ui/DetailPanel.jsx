@@ -1,13 +1,13 @@
-import { Html } from "@react-three/drei";
-
 /**
- * Detail panel anchored to a painting's world position, portaled into a fixed
- * DOM layer above the canvas (drei Html portal pattern).
+ * Detail modal: a fixed-position DOM overlay (not 3D-anchored), so it never
+ * scales with camera distance. Closes via the × button, the backdrop, or
+ * ESC (ESC handler lives in App).
  */
-export default function DetailPanel({ nft, collection, position, onClose, portal }) {
+export default function DetailPanel({ nft, collection, onClose }) {
   return (
-    <Html portal={portal} position={position} center distanceFactor={12}>
-      <div className="detail">
+    <>
+      <div className="modal-backdrop" onClick={onClose} />
+      <div className="modal" role="dialog" aria-label={nft.name}>
         <button className="close" onClick={onClose} aria-label="关闭">
           ×
         </button>
@@ -19,6 +19,6 @@ export default function DetailPanel({ nft, collection, position, onClose, portal
           资料来源：<a href={collection.sourceUrl} target="_blank" rel="noreferrer">{collection.sourceUrl}</a>
         </div>
       </div>
-    </Html>
+    </>
   );
 }

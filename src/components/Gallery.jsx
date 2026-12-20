@@ -2,24 +2,22 @@ import { Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { Canvas, useLoader } from "@react-three/fiber";
 import { Loader } from "@react-three/drei";
 import { TextureLoader } from "three";
-import { NFTS, COLLECTION } from "../data/nfts.js";
+import { NFTS } from "../data/nfts.js";
 import VoxelHall from "./VoxelHall.jsx";
 import Painting from "./Painting.jsx";
 import PlayerController from "./PlayerController.jsx";
 import PlayerArms from "./PlayerArms.jsx";
 import ExamineSystem from "./ExamineSystem.jsx";
-import DetailPanel from "./ui/DetailPanel.jsx";
 
 const HALL = { width: 30, depth: 20, height: 6 };
 
 /**
- * The 3D gallery: hall, 50 paintings, first-person controller, arms, the
- * examine system and the detail panel. Textures are preloaded as one batch
- * so the Loader can show real progress; Paintings then hit the loader cache.
- * DetailPanel (drei Html) renders inside the Canvas and portals into the DOM
- * layer owned by App.
+ * The 3D gallery: hall, 50 paintings, first-person controller, arms and the
+ * examine system. Textures are preloaded as one batch so the Loader can show
+ * real progress; Paintings then hit the loader cache. The detail modal is a
+ * plain DOM overlay rendered by App.
  */
-export default function Gallery({ layout, colliders, locked, inRangeId, examiningNft, panelPosition, panelLayer, onExamine, onInRange, onClose }) {
+export default function Gallery({ layout, colliders, locked, inRangeId, onExamine, onInRange }) {
   const meshById = useRef(new Map());
   const [arm, setArm] = useState({ moving: false, speed: 0 });
 
@@ -62,15 +60,6 @@ export default function Gallery({ layout, colliders, locked, inRangeId, examinin
       <PlayerController enabled={locked} colliders={colliders} onMove={setArm} />
       <PlayerArms moving={arm.moving} speed={arm.speed} />
       <ExamineSystem layout={layout} meshById={meshById} locked={locked} onExamine={onExamine} onInRange={onInRange} />
-      {examiningNft && panelPosition && (
-        <DetailPanel
-          nft={examiningNft}
-          collection={COLLECTION}
-          position={panelPosition}
-          onClose={onClose}
-          portal={panelLayer}
-        />
-      )}
     </Canvas>
   );
 }
