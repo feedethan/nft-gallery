@@ -7,6 +7,7 @@ const SKIN = "#c68b5d";
 const SHIRT = "#3b5a8a";
 const PANTS = "#5a4a3a";
 const SHOE = "#3a2f24";
+const HAIR = "#4a3220";
 
 /**
  * Procedural Minecraft-style character (Steve-like): blocky head with a
@@ -103,6 +104,12 @@ export default function PlayerModel({ player }) {
       {/* head with pixel face on the front */}
       <mesh position={[0, 2.05, 0]} castShadow material={headMats}>
         <boxGeometry args={[0.6, 0.6, 0.6]} />
+      </mesh>
+
+      {/* hair: cap on top of the head, covers the hairline but not the eyes */}
+      <mesh position={[0, 2.27, 0]} castShadow>
+        <boxGeometry args={[0.64, 0.22, 0.64]} />
+        <meshStandardMaterial color={HAIR} roughness={0.85} />
       </mesh>
     </group>
   );
