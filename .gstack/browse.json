@@ -1,9 +1,0 @@
-{
-  "pid": 78633,
-  "port": 32928,
-  "token": "872cace8-025d-42c0-aa83-b581d789db3d",
-  "startedAt": "2026-12-20T12:43:36.320Z",
-  "serverPath": "/Users/Ethan/.claude/skills/gstack/browse/src/server.ts",
-  "mode": "headed",
-  "configHash": "5d55da6d39d487d2"
-}
