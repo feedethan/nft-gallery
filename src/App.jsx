@@ -3,6 +3,7 @@ import { COLLECTION, NFTS } from "./data/nfts.js";
 import { galleryReducer } from "./state.js";
 import { computeLayout, computeColliders } from "./layout.js";
 import Gallery from "./components/Gallery.jsx";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import EntryOverlay from "./components/ui/EntryOverlay.jsx";
 import Crosshair from "./components/ui/Crosshair.jsx";
 import Hud from "./components/ui/Hud.jsx";
@@ -12,7 +13,6 @@ const HALL = { width: 30, depth: 20, height: 6 };
 export default function App() {
   const [state, dispatch] = useReducer(galleryReducer, { locked: false, examiningId: null });
   const [inRangeId, setInRangeId] = useState(null);
-  const [panelPos, setPanelPos] = useState(null);
   const panelLayer = useRef(null);
 
   const layout = useMemo(() => computeLayout(NFTS, HALL), []);
@@ -29,9 +29,8 @@ export default function App() {
     document.querySelector("canvas")?.requestPointerLock();
   };
 
-  const handleExamine = (nft, position) => {
+  const handleExamine = (nft) => {
     dispatch({ type: "EXAMINE", id: nft ? nft.id : null });
-    setPanelPos(position);
   };
 
   const examiningNft =
@@ -51,18 +50,20 @@ export default function App() {
   return (
     <div className="app">
       <div className="canvas-wrap">
-        <Gallery
-          layout={layout}
-          colliders={colliders}
-          locked={state.locked}
-          inRangeId={inRangeId}
-          examiningNft={examiningNft}
-          panelPosition={panelPosition}
-          panelLayer={panelLayer}
-          onExamine={handleExamine}
-          onInRange={setInRangeId}
-          onClose={() => handleExamine(null, null)}
-        />
+        <ErrorBoundary>
+          <Gallery
+            layout={layout}
+            colliders={colliders}
+            locked={state.locked}
+            inRangeId={inRangeId}
+            examiningNft={examiningNft}
+            panelPosition={panelPosition}
+            panelLayer={panelLayer}
+            onExamine={handleExamine}
+            onInRange={setInRangeId}
+            onClose={() => handleExamine(null)}
+          />
+        </ErrorBoundary>
       </div>
 
       {state.locked && (

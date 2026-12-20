@@ -45,11 +45,6 @@ export default function Painting({ placement, highlight, registerMesh }) {
 
   const frameTexture = useMemo(() => makeTexture(framePattern()), []);
 
-  useEffect(() => {
-    registerMesh(nft.id, artRef.current);
-    return () => registerMesh(nft.id, null);
-  }, [nft.id, registerMesh]);
-
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
       <mesh geometry={frameGeometry} castShadow={false}>

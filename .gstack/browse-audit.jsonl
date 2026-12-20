@@ -156,3 +156,11 @@
 {"ts":"2026-12-20T13:05:22.701Z","cmd":"network","args":"","origin":"http://127.0.0.1:5173/","durationMs":1,"status":"ok","hasCookies":false,"mode":"headed"}
 {"ts":"2026-12-20T13:05:29.079Z","cmd":"console","args":"--errors","origin":"http://127.0.0.1:5173/","durationMs":0,"status":"ok","hasCookies":false,"mode":"headed"}
 {"ts":"2026-12-20T13:05:35.838Z","cmd":"console","args":"--errors","origin":"http://127.0.0.1:5173/","durationMs":0,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:20:38.431Z","cmd":"goto","args":"http://127.0.0.1:5173/","origin":"http://127.0.0.1:5173/","durationMs":326,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:20:45.551Z","cmd":"js","args":"(() => { return JSON.stringify({ fallback: !!document.querySelector('.error-fallback'), canvas: !!document.querySelector('canvas'), overlay: !!document.querySelector('.entry-overlay') }); })()","origin":"http://127.0.0.1:5173/","durationMs":1,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:20:52.039Z","cmd":"reload","args":"","origin":"http://127.0.0.1:5173/","durationMs":216,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:20:59.143Z","cmd":"js","args":"(() => { return JSON.stringify({ fallback: !!document.querySelector('.error-fallback'), canvas: !!document.querySelector('canvas') }); })()","origin":"http://127.0.0.1:5173/","durationMs":0,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:21:04.515Z","cmd":"goto","args":"http://127.0.0.1:5173/","origin":"http://127.0.0.1:5173/","durationMs":41,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:21:11.614Z","cmd":"js","args":"JSON.stringify({ canvas: !!document.querySelector('canvas'), overlay: !!document.querySelector('.entry-overlay'), fallback: !!document.querySelector('.error-fallback') })","origin":"http://127.0.0.1:5173/","durationMs":1,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:21:11.693Z","cmd":"console","args":"--errors","origin":"http://127.0.0.1:5173/","durationMs":1,"status":"ok","hasCookies":false,"mode":"headed"}
+{"ts":"2026-12-20T13:21:25.347Z","cmd":"console","args":"--errors","origin":"http://127.0.0.1:5173/","durationMs":0,"status":"ok","hasCookies":false,"mode":"headed"}

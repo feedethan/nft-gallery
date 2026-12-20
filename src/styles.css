@@ -247,3 +247,39 @@ body,
   color: #a78bfa;
   text-decoration: none;
 }
+
+/* ---- error fallback ---- */
+.error-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #eceef1;
+  background: #0b0d12;
+  text-align: center;
+}
+
+.error-fallback h2 {
+  font-size: 20px;
+}
+
+.error-fallback p {
+  font-size: 13px;
+  color: #8b909c;
+}
+
+.error-fallback button {
+  margin-top: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}

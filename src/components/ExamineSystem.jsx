@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { frameExamineUpdate, keyExamineUpdate } from "../examineLogic.js";
 
 const EXAMINE_RANGE = 3.5;
 
@@ -8,12 +9,13 @@ const EXAMINE_RANGE = 3.5;
  * Examine system: raycasts down the camera's forward axis every frame.
  * A painting within EXAMINE_RANGE is reported via onInRange (drives the
  * frame highlight + HUD hint); pressing E toggles the detail panel via
- * onExamine(nft | null, worldPosition). Leaving range auto-closes.
+ * onExamine(nft | null, worldPosition). Looking away — or turning to a
+ * different painting — auto-closes. Transitions live in examineLogic.js.
  *
- * Props: layout, meshById (Map<id, THREE.Mesh> owned by Gallery),
+ * Props: layout, meshById (Map<id, THREE.Mesh> owned by Gallery), locked,
  *        onExamine(nft|null, position), onInRange(id|null)
  */
-export default function ExamineSystem({ layout, meshById, onExamine, onInRange }) {
+export default function ExamineSystem({ layout, meshById, locked, onExamine, onInRange }) {
   const camera = useThree((s) => s.camera);
   const raycaster = useThree((s) => s.raycaster);
   const inRangeId = useRef(null);
@@ -32,6 +34,11 @@ export default function ExamineSystem({ layout, meshById, onExamine, onInRange }
     [layout]
   );
 
+  // ESC / re-entry: drop any examination held from the previous session
+  useEffect(() => {
+    examiningId.current = null;
+  }, [locked]);
+
   useFrame(() => {
     raycaster.setFromCamera(ray, camera);
     const hits = raycaster.intersectObjects([...meshById.current.values()], false);
@@ -40,27 +47,28 @@ export default function ExamineSystem({ layout, meshById, onExamine, onInRange }
       ? [...meshById.current.entries()].find(([, m]) => m === hit)?.[0] ?? null
       : null;
 
+    const nextExamining = frameExamineUpdate({ hitId, examiningId: examiningId.current });
+    if (nextExamining !== examiningId.current) {
+      examiningId.current = nextExamining;
+      if (nextExamining === null) onExamine(null, null);
+    }
     if (hitId !== inRangeId.current) {
       inRangeId.current = hitId;
       onInRange(hitId);
-    }
-    if (hitId === null && examiningId.current !== null) {
-      examiningId.current = null;
-      onExamine(null, null);
     }
   });
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.code !== "KeyE" || inRangeId.current === null) return;
-      const painting = findPainting(inRangeId.current);
-      if (!painting) return;
-      if (examiningId.current === inRangeId.current) {
-        examiningId.current = null;
+      const next = keyExamineUpdate({ hitId: inRangeId.current, examiningId: examiningId.current });
+      if (next === examiningId.current) return;
+      examiningId.current = next;
+      if (next === null) {
         onExamine(null, null);
       } else {
-        examiningId.current = inRangeId.current;
-        onExamine(painting.nft, painting.position);
+        const painting = findPainting(next);
+        if (painting) onExamine(painting.nft, painting.position);
       }
     };
     window.addEventListener("keydown", onKey);

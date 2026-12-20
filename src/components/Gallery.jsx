@@ -61,7 +61,7 @@ export default function Gallery({ layout, colliders, locked, inRangeId, examinin
 
       <PlayerController enabled={locked} colliders={colliders} onMove={setArm} />
       <PlayerArms moving={arm.moving} speed={arm.speed} />
-      <ExamineSystem layout={layout} meshById={meshById} onExamine={onExamine} onInRange={onInRange} />
+      <ExamineSystem layout={layout} meshById={meshById} locked={locked} onExamine={onExamine} onInRange={onInRange} />
       {examiningNft && panelPosition && (
         <DetailPanel
           nft={examiningNft}

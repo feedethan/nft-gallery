@@ -152,3 +152,37 @@ Visit https://react.dev/link/error-boundaries to learn more about error boundari
 [2026-12-20T13:05:15.422Z] [debug] [vite] connected.
 [2026-12-20T13:05:15.423Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 [2026-12-20T13:05:15.658Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:19:17.282Z] [debug] [vite] hot updated: /src/components/ExamineSystem.jsx
+[2026-12-20T13:19:26.581Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:19:27.605Z] [debug] [vite] hot updated: /src/components/Painting.jsx
+[2026-12-20T13:19:56.573Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:19:56.662Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:19:59.288Z] [debug] [vite] hot updated: /src/styles.css
+[2026-12-20T13:20:38.192Z] [debug] [vite] connecting...
+[2026-12-20T13:20:38.380Z] [debug] [vite] connected.
+[2026-12-20T13:20:38.386Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:20:38.518Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:20:51.832Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:20:51.832Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:20:51.859Z] [debug] [vite] connecting...
+[2026-12-20T13:20:51.863Z] [debug] [vite] connected.
+[2026-12-20T13:20:52.039Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:20:53.503Z] [error] Access to image at 'https://example.com/broken.png' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[2026-12-20T13:20:53.503Z] [error] Failed to load resource: net::ERR_FAILED
+[2026-12-20T13:20:53.506Z] [error] %o
+
+%s
+
+%s
+ Error: Could not load https://example.com/broken.png: undefined
+    at http://127.0.0.1:5173/node_modules/.vite/deps/chunk-3OW5AX4R.js?v=2725ea4e:1582:38
+    at HTMLImageElement.onImageError (http://127.0.0.1:5173/node_modules/.vite/deps/chunk-6SQFS6F5.js?v=2725ea4e:24529:20) The above error occurred in the <Gallery> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+[2026-12-20T13:20:53.506Z] [error] Gallery error: Error: Could not load https://example.com/broken.png: undefined
+    at http://127.0.0.1:5173/node_modules/.vite/deps/chunk-3OW5AX4R.js?v=2725ea4e:1582:38
+    at HTMLImageElement.onImageError (http://127.0.0.1:5173/node_modules/.vite/deps/chunk-6SQFS6F5.js?v=2725ea4e:24529:20)
+[2026-12-20T13:21:04.425Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:21:04.425Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:21:04.500Z] [debug] [vite] connecting...
+[2026-12-20T13:21:04.504Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:21:04.694Z] [debug] [vite] connected.
+[2026-12-20T13:21:04.741Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
