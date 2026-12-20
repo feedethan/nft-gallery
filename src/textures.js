@@ -104,6 +104,56 @@ function facePattern() {
   });
 }
 
+// grass block top: green pixel noise
+function grassTopPattern() {
+  return makePattern((data, size, put, h) => {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const n = h(x, y, 11);
+        put(data, x, y, size, [90 + n * 50, 140 + n * 40, 60 + n * 30]);
+      }
+    }
+  });
+}
+
+// dirt: brown noise
+function dirtPattern() {
+  return makePattern((data, size, put, h) => {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const n = h(x, y, 12);
+        put(data, x, y, size, [110 + n * 45, 80 + n * 35, 50 + n * 25]);
+      }
+    }
+  });
+}
+
+// cobblestone: gray with darker blobs
+function cobblePattern() {
+  return makePattern((data, size, put, h) => {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const blob = h(x, y, 13) > 0.65;
+        const n = h(x, y, 15);
+        const base = blob ? 90 : 140;
+        put(data, x, y, size, [base + n * 12 - 6, base + n * 12 - 6, base + n * 12 - 4]);
+      }
+    }
+  });
+}
+
+// stone: flat gray with subtle noise
+function stonePattern() {
+  return makePattern((data, size, put, h) => {
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const n = h(x, y, 14);
+        put(data, x, y, size, [150 + n * 25, 150 + n * 25, 152 + n * 25]);
+      }
+    }
+  });
+}
+
 function makeTexture(pattern) {
   const canvas = document.createElement("canvas");
   canvas.width = pattern.size;
@@ -121,4 +171,4 @@ function makeTexture(pattern) {
   return texture;
 }
 
-export { wallPattern, floorPattern, ceilingPattern, framePattern, facePattern, makeTexture };
+export { wallPattern, floorPattern, ceilingPattern, framePattern, facePattern, grassTopPattern, dirtPattern, cobblePattern, stonePattern, makeTexture };

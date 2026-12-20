@@ -4,7 +4,7 @@
  * Paintings: 1.7 × 1.9 frame footprint, 0.3 deep, hung in two rows.
  */
 
-const WALL_THICKNESS = 0.5;
+const WALL_THICKNESS = 1.0; // wall blocks are 1-unit cubes
 const PAINTING_WIDTH = 1.7;
 const PAINTING_HEIGHT = 1.9;
 const PAINTING_DEPTH = 0.3;
@@ -40,9 +40,11 @@ export function computeLayout(nfts, hall) {
       const spacing = length / count;
       for (let i = 0; i < count; i++) {
         const along = -length / 2 + spacing * (i + 0.5);
+        // paintings hang just in front of the wall's inner face
+        const offset = Math.sign(face) * (WALL_THICKNESS + 0.02);
         const position = isXWall
-          ? [face - WALL_THICKNESS / 2 + 0.02, ROW_Y[row], along]
-          : [along, ROW_Y[row], face - WALL_THICKNESS / 2 + 0.02];
+          ? [face - offset, ROW_Y[row], along]
+          : [along, ROW_Y[row], face - offset];
         paintings.push({ nft: nfts[idx++], position, rotationY });
       }
     }

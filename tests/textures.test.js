@@ -1,9 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { wallPattern, floorPattern, ceilingPattern, framePattern, facePattern } from "../src/textures.js";
+import { wallPattern, floorPattern, ceilingPattern, framePattern, facePattern, grassTopPattern, dirtPattern, cobblePattern, stonePattern } from "../src/textures.js";
 
 describe("pixel patterns", () => {
   it("all patterns are square RGBA arrays with variation", () => {
-    for (const p of [wallPattern(), floorPattern(), ceilingPattern(), framePattern(), facePattern()]) {
+    for (const p of [wallPattern(), floorPattern(), ceilingPattern(), framePattern(), facePattern(), grassTopPattern(), dirtPattern(), cobblePattern(), stonePattern()]) {
       expect(p.size).toBeGreaterThan(4);
       expect(p.data.length).toBe(p.size * p.size * 4);
       const colors = new Set();

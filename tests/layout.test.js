@@ -17,8 +17,8 @@ describe("computeLayout", () => {
     const layout = computeLayout(NFTS, hall);
     const positions = layout.walls.flatMap((w) => w.paintings.map((p) => p.position));
     for (const [x, , z] of positions) {
-      const onXWall = Math.abs(Math.abs(x) - hall.width / 2) < 0.6;
-      const onZWall = Math.abs(Math.abs(z) - hall.depth / 2) < 0.6;
+      const onXWall = Math.abs(Math.abs(x) - hall.width / 2) < 1.2;
+      const onZWall = Math.abs(Math.abs(z) - hall.depth / 2) < 1.2;
       expect(onXWall || onZWall).toBe(true);
     }
     // adjacent paintings on same wall are at least 0.8 apart (use x or z delta)
