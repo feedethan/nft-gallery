@@ -28,12 +28,107 @@ body,
   inset: 0;
 }
 
+/* ---- entry overlay ---- */
+.entry-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(26, 29, 36, 0.72), rgba(11, 13, 18, 0.94));
+  backdrop-filter: blur(6px);
+}
+
+.entry-card {
+  width: min(420px, 88vw);
+  background: rgba(18, 20, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 34px 30px;
+  color: #eceef1;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.entry-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #a78bfa;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.12);
+  border-radius: 999px;
+  padding: 3px 12px;
+  margin-bottom: 14px;
+}
+
+.entry-card h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.entry-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #8b909c;
+}
+
+.entry-desc {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #b6bbc3;
+}
+
+.entry-btn {
+  margin-top: 24px;
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.entry-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.entry-hint {
+  margin-top: 14px;
+  font-size: 11px;
+  color: #5f6570;
+  line-height: 1.6;
+}
+
+/* ---- crosshair ---- */
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
 /* ---- HUD ---- */
 .hud {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 10;
+  z-index: 20;
 }
 
 .header {
@@ -43,9 +138,8 @@ body,
 }
 
 .header h1 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: #f2f3f5;
   display: flex;
   align-items: center;
@@ -53,13 +147,13 @@ body,
 }
 
 .header .badge {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
-  color: #8b5cf6;
+  color: #a78bfa;
   border: 1px solid rgba(139, 92, 246, 0.4);
   background: rgba(139, 92, 246, 0.12);
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 2px 9px;
 }
 
 .header p {
@@ -68,63 +162,20 @@ body,
   color: #7c818c;
 }
 
-.footer {
+.hint {
   position: absolute;
-  bottom: 22px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  font-size: 12px;
-  color: #5f6570;
-}
-
-.footer span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.controls {
-  position: absolute;
-  top: 22px;
-  right: 26px;
-  display: flex;
-  gap: 10px;
-  pointer-events: auto;
-}
-
-.btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e6e7ea;
-  font-size: 12px;
-  padding: 7px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-  backdrop-filter: blur(8px);
-}
-
-.btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.btn.active {
-  background: rgba(139, 92, 246, 0.25);
-  border-color: rgba(139, 92, 246, 0.6);
-  color: #c4b5fd;
-}
-
-.loading {
-  position: absolute;
-  bottom: 64px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 12px;
-  color: #8b909c;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d4a64a;
+  background: rgba(20, 22, 28, 0.75);
+  border: 1px solid rgba(212, 166, 74, 0.4);
+  border-radius: 999px;
+  padding: 7px 18px;
+  backdrop-filter: blur(8px);
 }
 
 /* ---- detail panel (Html portal target) ---- */
@@ -132,7 +183,7 @@ body,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 20;
+  z-index: 25;
 }
 
 .detail {

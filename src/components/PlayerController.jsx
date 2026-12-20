@@ -14,12 +14,13 @@ const MAX_PITCH = 1.2;
  * and mouse look. Movement goes through moveWithCollision against the hall's
  * AABB colliders; camera pose is mutated through refs, never via setState.
  */
-export default function PlayerController({ enabled, colliders }) {
+export default function PlayerController({ enabled, colliders, onMove }) {
   const camera = useThree((s) => s.camera);
   const keys = useRef({ w: false, a: false, s: false, d: false, shift: false });
   const yaw = useRef(0);
   const pitch = useRef(0);
   const bobTime = useRef(0);
+  const moving = useRef(false);
 
   // YXZ euler order so yaw/pitch compose like a first-person camera
   useEffect(() => {
@@ -67,8 +68,12 @@ export default function PlayerController({ enabled, colliders }) {
     camera.rotation.x = pitch.current;
 
     const k = keys.current;
-    const moving = enabled && (k.w || k.s || k.a || k.d);
-    if (moving) {
+    const isMoving = enabled && (k.w || k.s || k.a || k.d);
+    if (isMoving !== moving.current) {
+      moving.current = isMoving;
+      onMove?.(isMoving, isMoving ? (k.shift ? SPRINT_SPEED : WALK_SPEED) : 0);
+    }
+    if (isMoving) {
       const yawRad = yaw.current;
       const forward = [-Math.sin(yawRad), 0, -Math.cos(yawRad)];
       const right = [Math.cos(yawRad), 0, -Math.sin(yawRad)];

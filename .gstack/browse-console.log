@@ -1,5 +1,154 @@
-[2026-12-20T12:10:34.028Z] [debug] [vite] connecting...
-[2026-12-20T12:10:34.032Z] [debug] [vite] connected.
-[2026-12-20T12:10:34.037Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[2026-12-20T12:10:34.235Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
-[2026-12-20T12:10:34.271Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:43:36.462Z] [debug] [vite] connecting...
+[2026-12-20T12:43:36.512Z] [debug] [vite] connected.
+[2026-12-20T12:43:37.378Z] [debug] [vite] connecting...
+[2026-12-20T12:43:37.391Z] [debug] [vite] connected.
+[2026-12-20T12:43:37.505Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:43:37.553Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-20T12:43:37.601Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:43:55.953Z] [debug] [vite] connecting...
+[2026-12-20T12:43:55.954Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:43:56.047Z] [debug] [vite] connected.
+[2026-12-20T12:43:56.073Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:44:18.319Z] [debug] [vite] connecting...
+[2026-12-20T12:44:18.335Z] [debug] [vite] connected.
+[2026-12-20T12:44:18.400Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:44:18.624Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:45:21.769Z] [warning] THREE.WARNING: Multiple instances of Three.js being imported.
+[2026-12-20T12:45:21.772Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:45:21.869Z] [debug] [vite] connecting...
+[2026-12-20T12:45:21.938Z] [debug] [vite] connected.
+[2026-12-20T12:45:22.209Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:45:22.319Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:45:25.577Z] [debug] [vite] connecting...
+[2026-12-20T12:45:25.587Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:45:25.784Z] [debug] [vite] connected.
+[2026-12-20T12:45:25.818Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:45:48.514Z] [debug] [vite] connecting...
+[2026-12-20T12:45:48.516Z] [debug] [vite] connected.
+[2026-12-20T12:45:48.516Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:45:48.728Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:46:04.934Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:46:05.010Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:47:13.343Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:47:13.392Z] [debug] [vite] connecting...
+[2026-12-20T12:47:13.393Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:47:13.485Z] [debug] [vite] connected.
+[2026-12-20T12:47:13.508Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:47:28.439Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:47:28.503Z] [debug] [vite] connecting...
+[2026-12-20T12:47:28.504Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:47:28.592Z] [debug] [vite] connected.
+[2026-12-20T12:47:28.620Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:48:18.325Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:48:18.374Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:49:03.547Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:49:03.719Z] [debug] [vite] connecting...
+[2026-12-20T12:49:03.720Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:49:03.720Z] [debug] [vite] connected.
+[2026-12-20T12:49:03.755Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:49:15.145Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:49:15.206Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:51:29.881Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:51:29.964Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:51:30.037Z] [debug] [vite] connecting...
+[2026-12-20T12:51:30.040Z] [debug] [vite] connected.
+[2026-12-20T12:51:30.040Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:51:30.251Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:51:47.380Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:51:47.439Z] [debug] [vite] connecting...
+[2026-12-20T12:51:47.617Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:51:47.629Z] [debug] [vite] connected.
+[2026-12-20T12:51:47.656Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:52:10.400Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:52:10.502Z] [debug] [vite] connecting...
+[2026-12-20T12:52:10.502Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:52:10.702Z] [debug] [vite] connected.
+[2026-12-20T12:52:10.717Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:52:32.602Z] [debug] [vite] hot updated: /src/components/Painting.jsx
+[2026-12-20T12:52:43.197Z] [debug] [vite] hot updated: /src/components/Painting.jsx
+[2026-12-20T12:52:56.352Z] [debug] [vite] hot updated: /src/components/Painting.jsx
+[2026-12-20T12:52:57.371Z] [debug] [vite] hot updated: /src/components/Painting.jsx
+[2026-12-20T12:53:21.339Z] [debug] [vite] connecting...
+[2026-12-20T12:53:21.422Z] [debug] [vite] connected.
+[2026-12-20T12:53:21.423Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:53:21.560Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:53:43.974Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:53:44.059Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:55:03.511Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T12:55:03.528Z] [error] Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://react.dev/link/setstate-in-render LoadingHud Gallery Gallery
+[2026-12-20T12:55:03.538Z] [warning] %s
+
+%s
+ An error occurred in the <Gallery> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[2026-12-20T12:55:30.439Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:55:30.517Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:55:31.343Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T12:55:39.496Z] [error] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-12-20T12:55:39.497Z] [error] [vite] Failed to reload /src/App.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2026-12-20T12:55:39.497Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:55:40.928Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T12:55:41.006Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:56:03.789Z] [debug] [vite] hot updated: /src/styles.css
+[2026-12-20T12:56:04.494Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-20T12:56:04.495Z] [error] [vite] Failed to reload /src/components/DetailPanel.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2026-12-20T12:56:04.495Z] [debug] [vite] hot updated: /src/components/DetailPanel.jsx
+[2026-12-20T12:56:04.497Z] [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[2026-12-20T12:56:04.497Z] [error] [vite] Failed to reload /src/components/NFTFrame.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2026-12-20T12:56:04.497Z] [debug] [vite] hot updated: /src/components/NFTFrame.jsx
+[2026-12-20T12:56:40.121Z] [debug] [vite] connecting...
+[2026-12-20T12:56:40.158Z] [debug] [vite] connected.
+[2026-12-20T12:56:40.300Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:56:40.423Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:57:05.357Z] [debug] [vite] connecting...
+[2026-12-20T12:57:05.363Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:57:05.525Z] [debug] [vite] connected.
+[2026-12-20T12:57:05.563Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:58:32.397Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T12:58:32.499Z] [debug] [vite] connecting...
+[2026-12-20T12:58:32.500Z] [debug] [vite] connected.
+[2026-12-20T12:58:32.674Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T12:58:32.729Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T12:59:03.885Z] [warning] %s
+
+%s
+ An error occurred in the <ForwardRef> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[2026-12-20T13:00:46.828Z] [debug] [vite] connecting...
+[2026-12-20T13:00:46.830Z] [debug] [vite] connected.
+[2026-12-20T13:00:46.871Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:00:47.085Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:01:56.111Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:01:56.183Z] [debug] [vite] connecting...
+[2026-12-20T13:01:56.373Z] [debug] [vite] connected.
+[2026-12-20T13:01:56.380Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:01:56.424Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:02:02.516Z] [warning] %s
+
+%s
+ An error occurred in the <ForwardRef> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[2026-12-20T13:02:46.699Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:02:46.771Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:02:55.704Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:02:57.218Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:03:36.375Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:03:40.683Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:03:46.242Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:03:59.252Z] [debug] [vite] connecting...
+[2026-12-20T13:03:59.268Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:03:59.286Z] [debug] [vite] connected.
+[2026-12-20T13:03:59.325Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:04:53.292Z] [debug] [vite] hot updated: /src/App.jsx
+[2026-12-20T13:04:57.237Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:04:57.257Z] [warning] %s
+
+%s
+ An error occurred in the <Gallery> component. Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[2026-12-20T13:05:00.051Z] [debug] [vite] hot updated: /src/components/Gallery.jsx
+[2026-12-20T13:05:00.126Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[2026-12-20T13:05:15.419Z] [debug] [vite] connecting...
+[2026-12-20T13:05:15.422Z] [debug] [vite] connected.
+[2026-12-20T13:05:15.423Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-20T13:05:15.658Z] [warning] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

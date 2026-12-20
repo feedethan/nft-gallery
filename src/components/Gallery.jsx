@@ -1,68 +1,76 @@
-import { Suspense } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Environment, OrbitControls } from "@react-three/drei";
-import { NFTS } from "../data/nfts.js";
-import NFTFrame from "./NFTFrame.jsx";
+import { Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { Canvas, useLoader } from "@react-three/fiber";
+import { Loader } from "@react-three/drei";
+import { TextureLoader } from "three";
+import { NFTS, COLLECTION } from "../data/nfts.js";
+import VoxelHall from "./VoxelHall.jsx";
+import Painting from "./Painting.jsx";
+import PlayerController from "./PlayerController.jsx";
+import PlayerArms from "./PlayerArms.jsx";
+import ExamineSystem from "./ExamineSystem.jsx";
+import DetailPanel from "./ui/DetailPanel.jsx";
 
-const TOTAL = NFTS.length;
+const HALL = { width: 30, depth: 20, height: 6 };
 
-export default function Gallery({ onSelect, autoRotate }) {
+/**
+ * The 3D gallery: hall, 50 paintings, first-person controller, arms, the
+ * examine system and the detail panel. Textures are preloaded as one batch
+ * so the Loader can show real progress; Paintings then hit the loader cache.
+ * DetailPanel (drei Html) renders inside the Canvas and portals into the DOM
+ * layer owned by App.
+ */
+export default function Gallery({ layout, colliders, locked, inRangeId, examiningNft, panelPosition, panelLayer, onExamine, onInRange, onClose }) {
+  const meshById = useRef(new Map());
+  const [arm, setArm] = useState({ moving: false, speed: 0 });
+
+  const registerMesh = useCallback((id, mesh) => {
+    if (mesh) meshById.current.set(id, mesh);
+    else meshById.current.delete(id);
+  }, []);
+
+  // batch-preload all NFT textures (drives the Loader progress bar)
+  const urls = useMemo(() => NFTS.map((n) => n.image), []);
+  useLoader(TextureLoader, urls);
+
+  const paintings = useMemo(
+    () => layout.walls.flatMap((w) => w.paintings),
+    [layout]
+  );
+
   return (
     <Canvas
       shadows="percentage"
       dpr={[1, 2]}
-      camera={{ position: [0, 2.4, 0.6], fov: 55, near: 0.1, far: 100 }}
+      camera={{ position: [0, 1.6, 6], fov: 70, near: 0.1, far: 100 }}
       gl={{ powerPreference: "high-performance" }}
-      onPointerMissed={() => onSelect(null)}
     >
-      <color attach="background" args={["#0b0d12"]} />
-      <fog attach="fog" args={["#0b0d12", 14, 42]} />
+      <color attach="background" args={["#1a1d24"]} />
 
       <Suspense fallback={null}>
-        <Environment preset="city" />
-
-        {/* floor */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-          <circleGeometry args={[11, 64]} />
-          <meshStandardMaterial color="#171a21" roughness={0.45} metalness={0.35} />
-        </mesh>
-
-        {/* cylindrical gallery wall */}
-        <mesh position={[0, 2.2, 0]} receiveShadow castShadow>
-          <cylinderGeometry args={[9.2, 9.2, 4.4, 64, 1, true]} />
-          <meshStandardMaterial color="#20232c" roughness={0.85} metalness={0.1} side={2} />
-        </mesh>
-
-        {/* ring of NFT frames, two staggered rows */}
-        {NFTS.map((nft, i) => (
-          <NFTFrame key={nft.id} nft={nft} index={i} total={TOTAL} onSelect={onSelect} />
+        <Loader />
+        <VoxelHall hall={HALL} />
+        {paintings.map((p) => (
+          <Painting
+            key={p.nft.id}
+            placement={p}
+            highlight={inRangeId === p.nft.id}
+            registerMesh={registerMesh}
+          />
         ))}
-
-        {/* lights */}
-        <ambientLight intensity={0.5} />
-        <directionalLight
-          position={[6, 9, 4]}
-          intensity={1.6}
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-bias={-0.0005}
-        />
-        <pointLight position={[0, 5.5, 0]} intensity={30} distance={22} decay={2} color="#9d8cff" />
-        <pointLight position={[0, 1, 0]} intensity={12} distance={14} decay={2} color="#ffd9a8" />
-
-        <OrbitControls
-          makeDefault
-          enableDamping
-          dampingFactor={0.08}
-          target={[0, 2.2, 0]}
-          minDistance={2.5}
-          maxDistance={7}
-          minPolarAngle={0.25}
-          maxPolarAngle={1.45}
-          autoRotate={autoRotate}
-          autoRotateSpeed={0.6}
-        />
       </Suspense>
+
+      <PlayerController enabled={locked} colliders={colliders} onMove={setArm} />
+      <PlayerArms moving={arm.moving} speed={arm.speed} />
+      <ExamineSystem layout={layout} meshById={meshById} onExamine={onExamine} onInRange={onInRange} />
+      {examiningNft && panelPosition && (
+        <DetailPanel
+          nft={examiningNft}
+          collection={COLLECTION}
+          position={panelPosition}
+          onClose={onClose}
+          portal={panelLayer}
+        />
+      )}
     </Canvas>
   );
 }

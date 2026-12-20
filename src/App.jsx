@@ -1,78 +1,82 @@
-import { Suspense, useRef, useState } from "react";
-import { useProgress } from "@react-three/drei";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { COLLECTION, NFTS } from "./data/nfts.js";
+import { galleryReducer } from "./state.js";
+import { computeLayout, computeColliders } from "./layout.js";
 import Gallery from "./components/Gallery.jsx";
-import DetailPanel from "./components/DetailPanel.jsx";
+import EntryOverlay from "./components/ui/EntryOverlay.jsx";
+import Crosshair from "./components/ui/Crosshair.jsx";
+import Hud from "./components/ui/Hud.jsx";
 
-function LoadingHud() {
-  const { active, progress } = useProgress();
-  if (!active) return null;
-  return <div className="loading">載入中 · {progress.toFixed(0)}%</div>;
-}
+const HALL = { width: 30, depth: 20, height: 6 };
 
 export default function App() {
-  const [selected, setSelected] = useState(null);
-  const [autoRotate, setAutoRotate] = useState(true);
+  const [state, dispatch] = useReducer(galleryReducer, { locked: false, examiningId: null });
+  const [inRangeId, setInRangeId] = useState(null);
+  const [panelPos, setPanelPos] = useState(null);
   const panelLayer = useRef(null);
 
-  // anchor the detail panel just in front of the selected frame
-  const panelPosition = selected
-    ? (() => {
-        const i = NFTS.findIndex((n) => n.id === selected.id);
-        const total = NFTS.length;
-        const theta = ((i % (total / 2)) / (total / 2)) * Math.PI * 2;
-        const radius = 9;
-        const y = i >= total / 2 ? 1.35 : 3.05;
-        const x = Math.sin(theta) * radius;
-        const z = Math.cos(theta) * radius;
-        // push toward the gallery center so the panel floats clear of the frame
-        return [x * 0.86, y + 0.45, z * 0.86];
-      })()
-    : [0, 0, 0];
+  const layout = useMemo(() => computeLayout(NFTS, HALL), []);
+  const colliders = useMemo(() => computeColliders(layout), [layout]);
+
+  // pointer-lock state machine: locked → LOCK, unlocked (ESC/exit) → UNLOCK
+  useEffect(() => {
+    const onChange = () => dispatch({ type: document.pointerLockElement ? "LOCK" : "UNLOCK" });
+    document.addEventListener("pointerlockchange", onChange);
+    return () => document.removeEventListener("pointerlockchange", onChange);
+  }, []);
+
+  const handleEnter = () => {
+    document.querySelector("canvas")?.requestPointerLock();
+  };
+
+  const handleExamine = (nft, position) => {
+    dispatch({ type: "EXAMINE", id: nft ? nft.id : null });
+    setPanelPos(position);
+  };
+
+  const examiningNft =
+    state.examiningId != null ? NFTS.find((n) => n.id === state.examiningId) ?? null : null;
+
+  // panel anchor: the examining painting's world position from the layout
+  const panelPosition = useMemo(() => {
+    if (state.examiningId == null) return null;
+    for (const wall of layout.walls) {
+      for (const p of wall.paintings) {
+        if (p.nft.id === state.examiningId) return p.position;
+      }
+    }
+    return null;
+  }, [state.examiningId, layout]);
 
   return (
     <div className="app">
       <div className="canvas-wrap">
-        <Gallery onSelect={setSelected} autoRotate={autoRotate} />
+        <Gallery
+          layout={layout}
+          colliders={colliders}
+          locked={state.locked}
+          inRangeId={inRangeId}
+          examiningNft={examiningNft}
+          panelPosition={panelPosition}
+          panelLayer={panelLayer}
+          onExamine={handleExamine}
+          onInRange={setInRangeId}
+          onClose={() => handleExamine(null, null)}
+        />
       </div>
 
-      <div className="hud">
-        <div className="header">
-          <h1>
-            Hooja <span className="badge">3D Gallery</span>
-          </h1>
-          <p>共 {NFTS.length} 件作品 · 總供應量 {COLLECTION.totalSupply.toLocaleString()}</p>
-        </div>
+      {state.locked && (
+        <>
+          <Crosshair />
+          <Hud collection={COLLECTION} inRange={inRangeId} examining={state.examiningId} />
+        </>
+      )}
 
-        <div className="controls">
-          <button
-            className={`btn ${autoRotate ? "active" : ""}`}
-            onClick={() => setAutoRotate((v) => !v)}
-          >
-            {autoRotate ? "停止旋轉" : "自動旋轉"}
-          </button>
-        </div>
+      {!state.locked && (
+        <EntryOverlay collection={COLLECTION} count={NFTS.length} onEnter={handleEnter} />
+      )}
 
-        <div className="footer">
-          <span>🖱️ 拖拽旋轉</span>
-          <span>🔍 滾輪縮放</span>
-          <span>👆 點擊作品查看詳情</span>
-        </div>
-
-        <LoadingHud />
-      </div>
-
-      <div className="panel-layer" ref={panelLayer}>
-        {selected && (
-          <DetailPanel
-            nft={selected}
-            collection={COLLECTION}
-            position={panelPosition}
-            onClose={() => setSelected(null)}
-            portal={panelLayer}
-          />
-        )}
-      </div>
+      <div className="panel-layer" ref={panelLayer} />
     </div>
   );
 }
