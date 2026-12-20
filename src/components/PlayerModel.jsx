@@ -43,11 +43,13 @@ export default function PlayerModel({ player }) {
       limb.current.rotation.x += (target - limb.current.rotation.x) * lerp;
     }
     root.current.position.set(p.pos[0], Math.max(0, p.pos[1]) + (p.moving ? Math.sin(state.clock.elapsedTime * 10) * 0.03 : 0), p.pos[2]);
-    root.current.rotation.y = p.yaw;
+    // the face texture sits on the model's +z side; forward at yaw is -z,
+    // so the model is rotated by yaw + PI to face away from the camera
+    root.current.rotation.y = p.yaw + Math.PI;
   });
 
   return (
-    <group ref={root} position={player.current.pos} rotation={[0, player.current.yaw, 0]}>
+    <group ref={root} position={player.current.pos} rotation={[0, player.current.yaw + Math.PI, 0]}>
       {/* legs: pivot at hips */}
       <group ref={leftLeg} position={[-0.21, 0.95, 0]}>
         <mesh position={[0, -0.45, 0]} castShadow>
