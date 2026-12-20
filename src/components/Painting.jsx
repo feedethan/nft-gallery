@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useTexture } from "@react-three/drei";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import * as THREE from "three";
@@ -13,7 +13,16 @@ import { framePattern, makeTexture } from "../textures.js";
  */
 export default function Painting({ placement, highlight, registerMesh }) {
   const { nft, position, rotationY } = placement;
-  const frameRef = useRef();
+  const artRef = useRef();
+  const [artReady, setArtReady] = useState(false);
+
+  // The artwork mesh only mounts after its texture resolves (Suspense), so
+  // registration waits for Artwork's onMounted callback, not just mount.
+  useEffect(() => {
+    if (!artReady) return;
+    registerMesh(nft.id, artRef.current);
+    return () => registerMesh(nft.id, null);
+  }, [artReady, nft.id, registerMesh]);
 
   const frameGeometry = useMemo(() => {
     const boxes = [];
@@ -37,13 +46,13 @@ export default function Painting({ placement, highlight, registerMesh }) {
   const frameTexture = useMemo(() => makeTexture(framePattern()), []);
 
   useEffect(() => {
-    registerMesh(nft.id, frameRef.current);
+    registerMesh(nft.id, artRef.current);
     return () => registerMesh(nft.id, null);
   }, [nft.id, registerMesh]);
 
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <mesh ref={frameRef} geometry={frameGeometry} castShadow={false}>
+      <mesh geometry={frameGeometry} castShadow={false}>
         <meshStandardMaterial
           map={frameTexture}
           emissive={highlight ? "#d4a64a" : "#000000"}
@@ -53,16 +62,19 @@ export default function Painting({ placement, highlight, registerMesh }) {
         />
       </mesh>
       <Suspense fallback={null}>
-        <Artwork image={nft.image} />
+        <Artwork image={nft.image} artRef={artRef} onMounted={() => setArtReady(true)} />
       </Suspense>
     </group>
   );
 }
 
-function Artwork({ image }) {
+function Artwork({ image, artRef, onMounted }) {
   const [tex] = useTexture([image]);
+  useEffect(() => {
+    onMounted?.();
+  }, [onMounted]);
   return (
-    <mesh position={[0, 0, 0.061]}>
+    <mesh ref={artRef} position={[0, 0, 0.061]}>
       <planeGeometry args={[1.6, 1.6]} />
       <meshBasicMaterial map={tex} toneMapped={false} />
     </mesh>
