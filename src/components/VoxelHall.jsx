@@ -45,7 +45,7 @@ export default function VoxelHall({ hall }) {
         d.translate(x, 0.5, z);
         dirt.push(d);
         const g = grassSlab();
-        g.translate(x, 1.03, z); // sits just above the dirt top
+        g.translate(x, 0.97, z); // grass surface sits exactly at y = 1.0
         grass.push(g);
       }
     }

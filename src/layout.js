@@ -5,6 +5,7 @@
  */
 
 const WALL_THICKNESS = 1.0; // wall blocks are 1-unit cubes
+export const FLOOR_TOP = 1.0; // grass surface height: the walking level everything stands on
 const PAINTING_WIDTH = 1.7;
 const PAINTING_HEIGHT = 1.9;
 const PAINTING_DEPTH = 0.3;
@@ -58,6 +59,7 @@ export function computeLayout(nfts, hall) {
  * PUSHBACK_MARGIN so the player keeps clearance from frames.
  */
 export function computeColliders(layout) {
+
   const { hall } = layout;
   const colliders = [];
   const hw = hall.width / 2, hd = hall.depth / 2;
